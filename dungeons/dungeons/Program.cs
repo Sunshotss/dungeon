@@ -112,8 +112,12 @@ namespace dungeons
                         for (int i = 0; i < playerside.Count(); i++)
                         {
                             if (enemyside[i].health > 0) enemyside[i].health -= playerside[i].damage;
-                            else scale -= playerside[i].damage;
+                            else scale += playerside[i].damage;
                             if (enemyside[i].health < 0) enemyside[i].health = 0;
+
+                            if (playerside[i].health > 0) playerside[i].health -= enemyside[i].damage;
+                            else scale -= enemyside[i].damage;
+                            if (playerside[i].health < 0) playerside[i].health = 0;
                         }
 
                     }
