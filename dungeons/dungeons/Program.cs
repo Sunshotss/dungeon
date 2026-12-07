@@ -81,12 +81,18 @@ namespace dungeons
                     playerside[cardsonplayerside[i].pos] = cardsonplayerside[i];
                     if (cardsonplayerside[i].health <= 0)
                     {
+                        playerside[cardsonplayerside[i].pos] = new card(0, 0, 0, 0); 
                         cardsonplayerside.RemoveAt(i);
                     }
                 }
                 for (int i = 0; i < cardsonenemyside.Count; i++)
                 {
                     enemyside[cardsonenemyside[i].pos] = cardsonenemyside[i];
+                    if (cardsonenemyside[i].health <= 0)
+                    {
+                        enemyside[cardsonenemyside[i].pos] = new card(0, 0, 0, 0);
+                        cardsonenemyside.RemoveAt(i);
+                    }
                 }
 
                 if (Console.KeyAvailable)
@@ -105,10 +111,11 @@ namespace dungeons
                     {
                         for (int i = 0; i < playerside.Count(); i++)
                         {
-                            if (enemyside[i].health < 0) enemyside[i].health -= playerside[i].damage;
+                            if (enemyside[i].health > 0) enemyside[i].health -= playerside[i].damage;
                             else scale -= playerside[i].damage;
+                            if (enemyside[i].health < 0) enemyside[i].health = 0;
                         }
-                    
+
                     }
                     
                     
