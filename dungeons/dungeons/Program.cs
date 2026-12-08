@@ -8,12 +8,104 @@ namespace dungeons
         public int health;
         public int damage;
         public int blood;
-        public card(int pos, int health, int damage, int blood)
+        public int type;
+        public int tribe;
+        public char[,] face;
+        public card(int pos, int type)
         {
             this.pos = pos;
-            this.health = health;
-            this.damage = damage;
-            this.blood = blood;
+            this.type = type;
+
+            if ( type == 0)
+            {
+                health = 0;
+                damage = 0;
+                blood = 0;
+                face = new char[,]{
+                    { 's', 't', 'o', 'a', 't', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },           
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },        
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },          
+                };
+            }
+            if (type == 1)
+            {
+                health = 4;
+                damage = 2;
+                blood = 0;
+                face = new char[,]{
+                    { 'w', 'o', 'l', 'f', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                };
+            }
+            if (type == 2)
+            {
+                health = 3;
+                damage = 3;
+                blood = 0;
+                face = new char[,]{
+                    { 'd', 'e', 'e', 'r', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                };
+            }
+            if (type == 3)
+            {
+                health = 2;
+                damage = 4;
+                blood = 3;
+                face = new char[,]{
+                    { 'c', 'o', 'w', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                };
+            }
+            if (type == 4)
+            {
+                health = 1;
+                damage = 5;
+                blood = 0;
+                face = new char[,]{
+                    { 'l', 'a', 'm', 'b', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                };
+            }
         }
     }
 
@@ -38,14 +130,14 @@ namespace dungeons
             List<card> enemyside = new();
 
             List<card> deck = new();
-            deck.Add(new card(0, 1, 8, 0));
-            deck.Add(new card(0, 2, 7, 0));
-            deck.Add(new card(0, 3, 6, 0));
-            deck.Add(new card(0, 4, 5, 0));
-            deck.Add(new card(0, 5, 4, 1));
-            deck.Add(new card(0, 6, 3, 2));
-            deck.Add(new card(0, 7, 2, 3));
-            deck.Add(new card(0, 8, 1, 4));
+            deck.Add(new card(0, 1));
+            deck.Add(new card(0, 2));
+            deck.Add(new card(0, 3));
+            deck.Add(new card(0, 4));
+            deck.Add(new card(0, 1));
+            deck.Add(new card(0, 2));
+            deck.Add(new card(0, 3));
+            deck.Add(new card(0, 4));
             List<card> hand = new();
 
 
@@ -53,7 +145,7 @@ namespace dungeons
             {
                 for (int i = 0; i < 4; i++)
                 {
-                    list.Add(new card(0, 0, 0, 0));
+                    list.Add(new card(0, 0));
                 }
             }
             
@@ -65,7 +157,7 @@ namespace dungeons
                 for (int i = 0; i < 4; i++)
                 {
                     int cardindex = rnd.Next(0, deck.Count());
-                    hand.Add(new card(deck[cardindex].pos, deck[cardindex].health, deck[cardindex].damage, deck[cardindex].blood));
+                    hand.Add(new card(deck[cardindex].pos, deck[cardindex].type));
                     deck.RemoveAt(cardindex);
                 }
             }
@@ -75,13 +167,17 @@ namespace dungeons
             while (true)
             {
                 if (handselected >= hand.Count()) handselected--;
+                if (handselected < 0) handselected++;
+                if (boardselected >= playerside.Count()) boardselected--;
+                if (boardselected < 0) boardselected++;
+
 
                 for (int i = 0; i < cardsonplayerside.Count; i++)
                 {
                     playerside[cardsonplayerside[i].pos] = cardsonplayerside[i];
                     if (cardsonplayerside[i].health <= 0)
                     {
-                        playerside[cardsonplayerside[i].pos] = new card(0, 0, 0, 0); 
+                        playerside[cardsonplayerside[i].pos] = new card(0, 0); 
                         cardsonplayerside.RemoveAt(i);
                     }
                 }
@@ -90,7 +186,7 @@ namespace dungeons
                     enemyside[cardsonenemyside[i].pos] = cardsonenemyside[i];
                     if (cardsonenemyside[i].health <= 0)
                     {
-                        enemyside[cardsonenemyside[i].pos] = new card(0, 0, 0, 0);
+                        enemyside[cardsonenemyside[i].pos] = new card(0, 0);
                         cardsonenemyside.RemoveAt(i);
                     }
                 }
@@ -123,19 +219,19 @@ namespace dungeons
                     }
                     
                     
-                    //places card from hand
+                    //places type from hand
                     if (input.Key == ConsoleKey.D1)
                     {
                         if (hand[handselected].blood <= bloodtemporary)
                         {
-                            cardsonplayerside.Add(new card(boardselected, hand[handselected].damage, hand[handselected].health, hand[handselected].blood));
+                            cardsonplayerside.Add(new card(boardselected, hand[handselected].type));
                             hand.RemoveAt(handselected);
                             for (int i = 0; i < bloodtemporarycards.Count(); i++)
                             {
                                 cardsonplayerside.RemoveAt(bloodtemporarycards[i]);
                                 playerside.RemoveAt(bloodtemporarycards[i]);
                                 //balances playerside out (I CANT CODE)
-                                playerside.Add(new card(0, 0, 0, 0));
+                                playerside.Add(new card(0, 0));
                                 for (int j = 0; j < playerside.Count(); j++)
                                 {
                                     Console.SetCursorPosition(j * 3 + 1, 25);
@@ -174,11 +270,11 @@ namespace dungeons
                             Console.ForegroundColor = ConsoleColor.White;
                         }
                     }
-                    //places card from hand
+                    //places type from hand
                     //places enemy 1:1:1 (devtool)
                     if (input.Key == ConsoleKey.D2)
                     {
-                        cardsonenemyside.Add(new card(boardselected, 1, 1, 1));
+                        cardsonenemyside.Add(new card(boardselected, 1));
                     }
                     //places enemy 1:1:1 (devtool)
                     if (input.Key == ConsoleKey.R)
@@ -248,6 +344,38 @@ namespace dungeons
                     Console.Write(hand[i].blood);
                     Console.ForegroundColor = ConsoleColor.White;
                 }
+
+                for (int i = 0; i < 10; i++)
+                {
+                    for (int j = 0; j < 10; j++)
+                    {
+                        //Console.SetCursorPosition(i + 20, j + 20);
+                        //if (boardselected >= 0 && boardselected < playerside.Count() && ) Console.Write(playerside[boardselected].face[j, i]);
+
+                        Console.SetCursorPosition(i + 20, j + 20);
+                        if (playerside[0].type != 0) Console.Write(playerside[0].face[j, i]);
+                        Console.SetCursorPosition(i + 31, j + 20);
+                        if (playerside[1].type != 0) Console.Write(playerside[1].face[j, i]);
+                        Console.SetCursorPosition(i + 42, j + 20);
+                        if (playerside[2].type != 0) Console.Write(playerside[2].face[j, i]);
+                        Console.SetCursorPosition(i + 53, j + 20);
+                        if (playerside[3].type != 0) Console.Write(playerside[3].face[j, i]);
+
+
+                        Console.SetCursorPosition(i + 20, j + 9);
+                        if (enemyside[0].type != 0) Console.Write(enemyside[0].face[j, i]);
+                        Console.SetCursorPosition(i + 31, j + 9);
+                        if (enemyside[1].type != 0) Console.Write(enemyside[1].face[j, i]);
+                        Console.SetCursorPosition(i + 42, j + 9);
+                        if (enemyside[2].type != 0) Console.Write(enemyside[2].face[j, i]);
+                        Console.SetCursorPosition(i + 53, j + 9);
+                        if (enemyside[3].type != 0) Console.Write(enemyside[3].face[j, i]);
+
+                    }
+                }
+
+
+
                 Console.SetCursorPosition(0, 6);
                 Console.WriteLine(deck.Count());
                 if (scale <= -5)
