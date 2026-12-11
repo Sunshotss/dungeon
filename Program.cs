@@ -10,6 +10,7 @@ namespace dungeons
         public int blood;
         public int type;
         public int tribe;
+        public List<int> sigils = new();
         public char[,] face;
         
         public card(int pos, int type)
@@ -40,6 +41,7 @@ namespace dungeons
                 health = 4;
                 damage = 2;
                 blood = 0;
+                sigils.Add(1);
                 face = new char[,]{
                     { 'w', 'o', 'l', 'f', '1', '1', '1', '1', '1', '1', '1' },
                     { '1', '#', '1', '1', '1', '1', '1', '1', '#', '1', '1' },
@@ -58,6 +60,7 @@ namespace dungeons
                 health = 3;
                 damage = 3;
                 blood = 0;
+                sigils.Add(1);
                 face = new char[,]{
                     { 'd', 'e', 'e', 'r', '1', '1', '1', '1', '1', '1', '1' },
                     { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
@@ -76,6 +79,7 @@ namespace dungeons
                 health = 2;
                 damage = 4;
                 blood = 3;
+                sigils.Add(1);
                 face = new char[,]{
                     { 'c', 'o', 'w', '1', '1', '1', '1', '1', '1', '1', '1' },
                     { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
@@ -94,6 +98,7 @@ namespace dungeons
                 health = 1;
                 damage = 5;
                 blood = 0;
+                sigils.Add(1);
                 face = new char[,]{
                     { 'l', 'a', 'm', 'b', '1', '1', '1', '1', '1', '1', '1' },
                     { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
@@ -121,6 +126,7 @@ namespace dungeons
             int handselected = 1;
             int scale = 0;
             int bloodtemporary = 0;
+            int turn = 0;
 
             List<int> bloodtemporarycards = new();
 
@@ -142,7 +148,7 @@ namespace dungeons
             List<card> hand = new();
 
 
-            void initlist(List<card> list)
+            void InitList(List<card> list)
             {
                 for (int i = 0; i < 4; i++)
                 {
@@ -150,10 +156,10 @@ namespace dungeons
                 }
             }
             
-            initlist(playerside);
-            initlist(enemyside);
+            InitList(playerside);
+            InitList(enemyside);
 
-            void drawhand(List<card> deck, List<card> hand, int amount)
+            void DrawFromDeck(List<card> deck, List<card> hand, int amount)
             {
                 for (int i = 0; i < amount; i++)
                 {
@@ -165,9 +171,53 @@ namespace dungeons
                     }    
                 }
             }
-            drawhand(deck, hand, 4);              
+            DrawFromDeck(deck, hand, 4);              
 
+            //sigils
+            void RabbitHole(card card)
+            {
+                hand.Add(new card(0, 4));
+            }
+            void BeesWithin(card card)
+            {
 
+            }
+            void Sprinter(card card)
+            {
+
+            }
+            void TouchOfDeath(card card)
+            {
+
+            }
+            void fledglig(card card)
+            {
+                int placedTurn = turn;
+                if (turn - placedTurn >= 1)
+                {
+                    card.health++;
+                    card.damage++;
+                }
+            }
+            void DamBuilder(card card)
+            {
+
+            }
+            //sigils
+
+            //
+            int[] scene1 = {0, 0, 0, 5, 1, 1, 1, 1};
+
+            void PlayScene(int[] scene)
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    cardsonenemyside.Add(new card(i * turn, scene[i]));
+                }
+            }
+            //
+
+            //gameloop
             while (true)
             {
                 if (handselected >= hand.Count()) handselected--;
@@ -210,6 +260,8 @@ namespace dungeons
                     //passing turn
                     if (input.Key == ConsoleKey.Spacebar)
                     {
+                        if (scene1.Count() <= 4 * turn)PlayScene(scene1);
+
                         for (int i = 0; i < playerside.Count(); i++)
                         {
                             if (enemyside[i].health > 0) enemyside[i].health -= playerside[i].damage;
@@ -219,8 +271,12 @@ namespace dungeons
                             if (playerside[i].health > 0) playerside[i].health -= enemyside[i].damage;
                             else scale -= enemyside[i].damage;
                             if (playerside[i].health < 0) playerside[i].health = 0;
-                        }
 
+
+                        }
+                        DrawFromDeck(deck, hand, 1);
+
+                        turn++;
                     }
                     //passing turn
 
@@ -287,7 +343,7 @@ namespace dungeons
                     //draws 4 cards to hand
                     if (input.Key == ConsoleKey.R)
                     {
-                        drawhand(deck, hand, 1);
+                        DrawFromDeck(deck, hand, 1);
                         for (int i = 0; i < deck.Count() + 4; i++)
                         {
                             for (int j = 0; j < 2; j++)
@@ -361,25 +417,16 @@ namespace dungeons
                     else Console.ForegroundColor = ConsoleColor.White;
                     for (int j = 0; j < 10; j++)
                     {
-
-                        Console.SetCursorPosition(i + 20, j + 20);
-                        if (playerside[0].type != 0) Console.Write(playerside[0].face[j, i]);
-                        Console.SetCursorPosition(i + 31, j + 20);
-                        if (playerside[1].type != 0) Console.Write(playerside[1].face[j, i]);
-                        Console.SetCursorPosition(i + 42, j + 20);
-                        if (playerside[2].type != 0) Console.Write(playerside[2].face[j, i]);
-                        Console.SetCursorPosition(i + 53, j + 20);
-                        if (playerside[3].type != 0) Console.Write(playerside[3].face[j, i]);
-
-
-                        Console.SetCursorPosition(i + 20, j + 9);
-                        if (enemyside[0].type != 0) Console.Write(enemyside[0].face[j, i]);
-                        Console.SetCursorPosition(i + 31, j + 9);
-                        if (enemyside[1].type != 0) Console.Write(enemyside[1].face[j, i]);
-                        Console.SetCursorPosition(i + 42, j + 9);
-                        if (enemyside[2].type != 0) Console.Write(enemyside[2].face[j, i]);
-                        Console.SetCursorPosition(i + 53, j + 9);
-                        if (enemyside[3].type != 0) Console.Write(enemyside[3].face[j, i]);
+                        for(int l = 0; l < 4; l++)
+                        {
+                            Console.SetCursorPosition(i + 20 + 10 * l + l, j + 20);
+                            if (playerside[l].type != 0) Console.Write(playerside[l].face[j, i]);
+                        }
+                        for (int l = 0; l < 4; l++)
+                        {
+                            Console.SetCursorPosition(i + 20 + 10 * l + l, j + 9);
+                            if (enemyside[l].type != 0) Console.Write(enemyside[l].face[j, i]);
+                        }
 
                     }
                 }
@@ -399,6 +446,7 @@ namespace dungeons
                     Console.WriteLine("you Win!!!"); break;
                 }
             }
+            //gameloop
         }
     }
 }
