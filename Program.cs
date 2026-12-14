@@ -36,7 +36,7 @@ namespace dungeons
                     { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },          
                 };
             }
-            if (type == 1)
+            else if (type == 1)
             {
                 health = 4;
                 damage = 2;
@@ -55,7 +55,7 @@ namespace dungeons
                     { '1', '1', '1', '#', '#', '#', '#', '1', '1', '1', '1' },
                 };
             }
-            if (type == 2)
+            else if (type == 2)
             {
                 health = 3;
                 damage = 3;
@@ -74,7 +74,7 @@ namespace dungeons
                     { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
                 };
             }
-            if (type == 3)
+            else if (type == 3)
             {
                 health = 2;
                 damage = 4;
@@ -93,7 +93,7 @@ namespace dungeons
                     { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
                 };
             }
-            if (type == 4)
+            else if (type == 4)
             {
                 health = 1;
                 damage = 5;
