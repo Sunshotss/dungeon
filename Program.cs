@@ -2,7 +2,7 @@
 
 namespace dungeons
 {
-    class card
+    class Card
     {
         public int pos;
         public int health;
@@ -13,7 +13,7 @@ namespace dungeons
         public List<int> sigils = new();
         public char[,] face;
         
-        public card(int pos, int type)
+        public Card(int pos, int type)
         {
             this.pos = pos;
             this.type = type;
@@ -112,6 +112,25 @@ namespace dungeons
                     { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
                 };
             }
+            else
+            {
+                health = 0;
+                damage = 0;
+                blood = 0;
+                face = new char[,]{
+                    { 's', 't', 'o', 'a', '2', '2', '2', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                    { '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1' },
+                };
+            }
+
         }
     }
 
@@ -131,48 +150,48 @@ namespace dungeons
             List<int> bloodtemporarycards = new();
 
 
-            List<card> cardsonplayerside = new();
-            List<card> cardsonenemyside = new();
-            List<card> playerside = new();
-            List<card> enemyside = new();
+            List<Card> cardsonplayerside = new();
+            List<Card> cardsonenemyside = new();
+            List<Card> playerside = new();
+            List<Card> enemyside = new();
 
-            List<card> deck = new();
-            deck.Add(new card(0, 1));
-            deck.Add(new card(0, 2));
-            deck.Add(new card(0, 3));
-            deck.Add(new card(0, 4));
-            deck.Add(new card(0, 1));
-            deck.Add(new card(0, 2));
-            deck.Add(new card(0, 3));
-            deck.Add(new card(0, 4));
-            List<card> hand = new();
+            List<Card> deck = new();
+            deck.Add(new Card(0, 1));
+            deck.Add(new Card(0, 2));
+            deck.Add(new Card(0, 3));
+            deck.Add(new Card(0, 4));
+            deck.Add(new Card(0, 1));
+            deck.Add(new Card(0, 2));
+            deck.Add(new Card(0, 3));
+            deck.Add(new Card(0, 4));
+            List<Card> hand = new();
 
 
-            void InitList(List<card> list)
+            void InitList(List<Card> list)
             {
                 for (int i = 0; i < 4; i++)
                 {
-                    list.Add(new card(0, 0));
+                    list.Add(new Card(0, 0));
                 }
             }
             
             InitList(playerside);
             InitList(enemyside);
 
-            void DrawFromDeck(List<card> deck, List<card> hand, int amount)
+            void DrawFromDeck(List<Card> deck, List<Card> hand, int amount)
             {
                 for (int i = 0; i < amount; i++)
                 {
                     if (deck.Count() > 0)
                     {
                         int cardindex = rnd.Next(0, deck.Count());
-                        hand.Add(new card(deck[cardindex].pos, deck[cardindex].type));
+                        hand.Add(new Card(deck[cardindex].pos, deck[cardindex].type));
                         deck.RemoveAt(cardindex);
                     }    
                 }
             }
             DrawFromDeck(deck, hand, 4);              
-
+            /*
             //sigils
             void RabbitHole(card card)
             {
@@ -204,7 +223,7 @@ namespace dungeons
 
             }
             //sigils
-
+            */
             //
             int[] scene1 = {0, 0, 0, 5, 1, 1, 1, 1};
 
@@ -212,7 +231,7 @@ namespace dungeons
             {
                 for (int i = 0; i < 4; i++)
                 {
-                    cardsonenemyside.Add(new card(i * turn, scene[i]));
+                    cardsonenemyside.Add(new Card(i * turn, scene[i]));
                 }
             }
             //
@@ -231,7 +250,7 @@ namespace dungeons
                     playerside[cardsonplayerside[i].pos] = cardsonplayerside[i];
                     if (cardsonplayerside[i].health <= 0)
                     {
-                        playerside[cardsonplayerside[i].pos] = new card(0, 0); 
+                        playerside[cardsonplayerside[i].pos] = new Card(0, 0); 
                         cardsonplayerside.RemoveAt(i);
                     }
                 }
@@ -240,7 +259,7 @@ namespace dungeons
                     enemyside[cardsonenemyside[i].pos] = cardsonenemyside[i];
                     if (cardsonenemyside[i].health <= 0)
                     {
-                        enemyside[cardsonenemyside[i].pos] = new card(0, 0);
+                        enemyside[cardsonenemyside[i].pos] = new Card(0, 0);
                         cardsonenemyside.RemoveAt(i);
                     }
                 }
@@ -285,14 +304,14 @@ namespace dungeons
                     {
                         if (hand[handselected].blood <= bloodtemporary)
                         {
-                            cardsonplayerside.Add(new card(boardselected, hand[handselected].type));
+                            cardsonplayerside.Add(new Card(boardselected, hand[handselected].type));
                             hand.RemoveAt(handselected);
                             for (int i = 0; i < bloodtemporarycards.Count(); i++)
                             {
                                 cardsonplayerside.RemoveAt(bloodtemporarycards[i]);
                                 playerside.RemoveAt(bloodtemporarycards[i]);
                                 //balances playerside out (I CANT CODE)
-                                playerside.Add(new card(0, 0));
+                                playerside.Add(new Card(0, 0));
                                 for (int j = 0; j < playerside.Count(); j++)
                                 {
                                     Console.SetCursorPosition(j * 3 + 1, 25);
@@ -336,7 +355,7 @@ namespace dungeons
                     //places enemy "wolf" (devtool)
                     if (input.Key == ConsoleKey.D2)
                     {
-                        cardsonenemyside.Add(new card(boardselected, 1));
+                        cardsonenemyside.Add(new Card(boardselected, 1));
                     }
                     //places enemy "wolf" (devtool)
 
@@ -433,6 +452,9 @@ namespace dungeons
 
 
 
+
+
+                //END
                 Console.SetCursorPosition(0, 6);
                 Console.WriteLine(deck.Count());
                 if (scale <= -5)
@@ -445,6 +467,7 @@ namespace dungeons
                     Console.SetCursorPosition(0, 0);
                     Console.WriteLine("you Win!!!"); break;
                 }
+                //END
             }
             //gameloop
         }
